@@ -1,4 +1,4 @@
-module github.com/epmd-edp/go-go-operator-sdk
+module github.com/KubeRocketCI/tmpl-go-go-operator-sdk
 
 go 1.26.0
 

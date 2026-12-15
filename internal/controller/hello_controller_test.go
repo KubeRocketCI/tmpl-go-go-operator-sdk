@@ -27,7 +27,7 @@ import (
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	demov1alpha1 "github.com/epmd-edp/go-go-operator-sdk/api/v1alpha1"
+	demov1alpha1 "github.com/KubeRocketCI/tmpl-go-go-operator-sdk/api/v1alpha1"
 )
 
 var _ = Describe("Hello Controller", func() {

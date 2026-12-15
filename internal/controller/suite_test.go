@@ -32,7 +32,7 @@ import (
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 
-	demov1alpha1 "github.com/epmd-edp/go-go-operator-sdk/api/v1alpha1"
+	demov1alpha1 "github.com/KubeRocketCI/tmpl-go-go-operator-sdk/api/v1alpha1"
 	// +kubebuilder:scaffold:imports
 )
 

@@ -25,7 +25,7 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	"github.com/epmd-edp/go-go-operator-sdk/test/utils"
+	"github.com/KubeRocketCI/tmpl-go-go-operator-sdk/test/utils"
 )
 
 var (
