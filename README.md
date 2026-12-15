@@ -1,94 +1,51 @@
-# go-go-operator-sdk
-// TODO(user): Add simple overview of use/purpose
+# tmpl-go-operator-sdk
 
-## Description
-// TODO(user): An in-depth paragraph about your project and overview of use
+KubeRocketCI template for a Kubernetes operator written in Go with [Operator SDK](https://sdk.operatorframework.io) (Kubebuilder `go/v4` layout).
 
-## Getting Started
-You’ll need a Kubernetes cluster to run against. You can use [KIND](https://sigs.k8s.io/kind) to get a local cluster for testing, or run against a remote cluster.
-**Note:** Your controller will automatically use the current context in your kubeconfig file (i.e. whatever cluster `kubectl cluster-info` shows).
+It contains a working example API, `Hello` in group `demo.edp.epam.com/v1alpha1`, with a reconciler skeleton, CRD, RBAC, a controller test that runs against a real API server (envtest), and a Dockerfile. Rename or replace `Hello` with your own resource.
 
-### Running on the cluster
-1. Install Instances of Custom Resources:
+## Stack
 
-```sh
-kubectl apply -f config/samples/
-```
+| Component          | Version                                   |
+| ------------------ | ----------------------------------------- |
+| Go                 | 1.26 in `go.mod`, 1.27 in the image build |
+| controller-runtime | 0.25                                      |
+| Kubernetes API     | 0.37                                      |
+| controller-gen     | 0.23                                      |
+| kustomize          | 5.8                                       |
+| golangci-lint      | 2.16                                      |
+| Runtime image      | `gcr.io/distroless/static:nonroot`        |
 
-2. Build and push your image to the location specified by `IMG`:
-	
-```sh
-make docker-build docker-push IMG=<some-registry>/go-go-operator-sdk:tag
-```
-	
-3. Deploy the controller to the cluster with the image specified by `IMG`:
+Tool versions are set at the top of the `Makefile` and downloaded into `bin/` on first use.
+
+## Develop
 
 ```sh
-make deploy IMG=<some-registry>/go-go-operator-sdk:tag
+make manifests generate   # regenerate CRDs, RBAC and deepcopy code after changing types or markers
+make test                 # unit and envtest tests (downloads Kubernetes test binaries)
+make lint                 # golangci-lint
+make run                  # run the controller against the cluster in your kubeconfig
 ```
 
-### Uninstall CRDs
-To delete the CRDs from the cluster:
+Run `make help` for all targets.
+
+## Deploy
 
 ```sh
-make uninstall
+make install                                           # install the CRDs
+make docker-build docker-push IMG=<registry>/<name>:<tag>
+make deploy IMG=<registry>/<name>:<tag>
+make undeploy && make uninstall                        # remove everything
 ```
 
-### Undeploy controller
-UnDeploy the controller to the cluster:
+## Make it yours
 
-```sh
-make undeploy
-```
+1. Change the module path in `go.mod` and the `repo`, `projectName` and `domain` fields in `PROJECT`.
+2. Replace the example API with `operator-sdk create api --group <group> --version <version> --kind <Kind> --resource --controller`.
+3. Delete `api/v1alpha1/hello_types.go`, `internal/controller/hello_controller*.go` and the `config/samples` entry for it.
 
-## Contributing
-// TODO(user): Add detailed information on how you would like others to contribute to this project
-
-### How it works
-This project aims to follow the Kubernetes [Operator pattern](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)
-
-It uses [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/) 
-which provides a reconcile function responsible for synchronizing resources untile the desired state is reached on the cluster 
-
-### Test It Out
-1. Install the CRDs into the cluster:
-
-```sh
-make install
-```
-
-2. Run your controller (this will run in the foreground, so switch to a new terminal if you want to leave it running):
-
-```sh
-make run
-```
-
-**NOTE:** You can also run this in one step by running: `make install run`
-
-### Modifying the API definitions
-If you are editing the API definitions, generate the manifests such as CRs or CRDs using:
-
-```sh
-make manifests
-```
-
-**NOTE:** Run `make --help` for more information on all potential `make` targets
-
-More information can be found via the [Kubebuilder Documentation](https://book.kubebuilder.io/introduction.html)
+The Operator Lifecycle Manager bundle targets (`make bundle`) need `operator-sdk` installed locally.
 
 ## License
 
-Copyright 2022.
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-
+Apache License 2.0, see [LICENSE](LICENSE).
